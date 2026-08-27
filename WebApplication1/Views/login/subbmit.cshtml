@@ -89,28 +89,61 @@
 </style>
 
 <div class="login-container">
+
     <div class="login-box">
 
         <h2>🔐 Login</h2>
 
-        <form>
+        <!-- Tag Helper Form -->
+        <form asp-controller="login"
+              asp-action="subbmit"
+              method="post">
+
             <div class="input-group">
-                <label>Username</label>
-                <input type="text" name="username" placeholder="Enter your username" />
+
+                <label for="Username">
+                    Username
+                </label>
+
+                <input type="text"
+                       id="Username"
+                       name="Username"
+                       placeholder="Enter your username" />
+
             </div>
 
             <div class="input-group">
-                <label>Password</label>
-                <input type="password" name="password" placeholder="Enter your password" />
+
+                <label for="Password">
+                    Password
+                </label>
+
+                <input type="password"
+                       id="Password"
+                       name="Password"
+                       placeholder="Enter your password" />
+
             </div>
 
-            <input type="submit" value="Login" class="submit-btn" />
+            <button type="submit" class="submit-btn">
+                Login
+            </button>
+
         </form>
 
         <p class="register-text">
+
             Don't have an account?
-            <a href="/register/Password" class="register-link">Register Now</a>
+
+            <!-- Anchor Tag Helper -->
+            <a asp-controller="register"
+               asp-action="Password"
+               class="register-link">
+                Register Now
+            </a>
+
         </p>
 
     </div>
+
 </div>
